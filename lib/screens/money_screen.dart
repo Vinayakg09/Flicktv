@@ -20,7 +20,6 @@ class _MoneyScreenState extends State<MoneyScreen>
   late ConfettiController _confettiRight;
 
   late AnimationController _logoCtrl;
-  late AnimationController _floatCtrl;
   late AnimationController _textCtrl;
   late AnimationController _cardsCtrl;
   late AnimationController _bottomCtrl;
@@ -71,24 +70,31 @@ class _MoneyScreenState extends State<MoneyScreen>
       duration: const Duration(milliseconds: 900),
     );
 
-    _logoY = Tween<double>(begin: 200.0, end: 0.0).animate(
-      CurvedAnimation(parent: _logoCtrl, curve: Curves.easeOutCubic),
-    );
+    _logoY = Tween<double>(
+      begin: 200.0,
+      end: 0.0,
+    ).animate(CurvedAnimation(parent: _logoCtrl, curve: Curves.easeOutCubic));
 
     _logoScale = TweenSequence([
       TweenSequenceItem(
-        tween: Tween(begin: 0.3, end: 1.12)
-            .chain(CurveTween(curve: Curves.easeOut)),
+        tween: Tween(
+          begin: 0.3,
+          end: 1.12,
+        ).chain(CurveTween(curve: Curves.easeOut)),
         weight: 65,
       ),
       TweenSequenceItem(
-        tween: Tween(begin: 1.12, end: 0.96)
-            .chain(CurveTween(curve: Curves.easeInOut)),
+        tween: Tween(
+          begin: 1.12,
+          end: 0.96,
+        ).chain(CurveTween(curve: Curves.easeInOut)),
         weight: 20,
       ),
       TweenSequenceItem(
-        tween: Tween(begin: 0.96, end: 1.0)
-            .chain(CurveTween(curve: Curves.easeInOut)),
+        tween: Tween(
+          begin: 0.96,
+          end: 1.0,
+        ).chain(CurveTween(curve: Curves.easeInOut)),
         weight: 15,
       ),
     ]).animate(_logoCtrl);
@@ -98,11 +104,6 @@ class _MoneyScreenState extends State<MoneyScreen>
         parent: _logoCtrl,
         curve: const Interval(0.0, 0.3, curve: Curves.easeIn),
       ),
-    );
-
-    _floatCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2000),
     );
 
     _textCtrl = AnimationController(
@@ -123,23 +124,25 @@ class _MoneyScreenState extends State<MoneyScreen>
       ),
     );
 
-    _moneyScale = TweenSequence([
-      TweenSequenceItem(
-        tween: Tween(begin: 0.5, end: 1.1)
-            .chain(CurveTween(curve: Curves.easeOut)),
-        weight: 70,
-      ),
-      TweenSequenceItem(
-        tween: Tween(begin: 1.1, end: 1.0)
-            .chain(CurveTween(curve: Curves.elasticOut)),
-        weight: 30,
-      ),
-    ]).animate(
-      CurvedAnimation(
-        parent: _textCtrl,
-        curve: const Interval(0.2, 1.0),
-      ),
-    );
+    _moneyScale =
+        TweenSequence([
+          TweenSequenceItem(
+            tween: Tween(
+              begin: 0.5,
+              end: 1.1,
+            ).chain(CurveTween(curve: Curves.easeOut)),
+            weight: 70,
+          ),
+          TweenSequenceItem(
+            tween: Tween(
+              begin: 1.1,
+              end: 1.0,
+            ).chain(CurveTween(curve: Curves.elasticOut)),
+            weight: 30,
+          ),
+        ]).animate(
+          CurvedAnimation(parent: _textCtrl, curve: const Interval(0.2, 1.0)),
+        );
     _moneyOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
         parent: _textCtrl,
@@ -195,12 +198,14 @@ class _MoneyScreenState extends State<MoneyScreen>
       vsync: this,
       duration: const Duration(milliseconds: 600),
     );
-    _bottomOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _bottomCtrl, curve: Curves.easeOut),
-    );
-    _bottomOffset = Tween<double>(begin: 40.0, end: 0.0).animate(
-      CurvedAnimation(parent: _bottomCtrl, curve: Curves.easeOut),
-    );
+    _bottomOpacity = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _bottomCtrl, curve: Curves.easeOut));
+    _bottomOffset = Tween<double>(
+      begin: 40.0,
+      end: 0.0,
+    ).animate(CurvedAnimation(parent: _bottomCtrl, curve: Curves.easeOut));
   }
 
   Future<void> _playSequence() async {
@@ -214,7 +219,6 @@ class _MoneyScreenState extends State<MoneyScreen>
     _logoCtrl.forward().then((_) {
       if (!mounted) return;
       setState(() => _logoAnimDone = true);
-      _floatCtrl.repeat(reverse: true);
     });
 
     await Future.delayed(const Duration(milliseconds: 900));
@@ -235,7 +239,6 @@ class _MoneyScreenState extends State<MoneyScreen>
     _confettiLeft.dispose();
     _confettiRight.dispose();
     _logoCtrl.dispose();
-    _floatCtrl.dispose();
     _textCtrl.dispose();
     _cardsCtrl.dispose();
     _bottomCtrl.dispose();
@@ -276,7 +279,7 @@ class _MoneyScreenState extends State<MoneyScreen>
             child: ConfettiWidget(
               confettiController: _confettiLeft,
               blastDirection: -pi / 3,
-              emissionFrequency: 0.015,
+              emissionFrequency: 0.02,
               numberOfParticles: 2,
               gravity: 0.25,
               minBlastForce: 18,
@@ -291,7 +294,7 @@ class _MoneyScreenState extends State<MoneyScreen>
             child: ConfettiWidget(
               confettiController: _confettiRight,
               blastDirection: -3 * pi / 4,
-              emissionFrequency: 0.015,
+              emissionFrequency: 0.02,
               numberOfParticles: 2,
               gravity: 0.25,
               minBlastForce: 18,
@@ -332,26 +335,14 @@ class _MoneyScreenState extends State<MoneyScreen>
                         children: [
                           const SizedBox(height: 20),
                           AnimatedBuilder(
-                            animation: Listenable.merge(
-                              [_logoCtrl, _floatCtrl],
-                            ),
+                            animation: Listenable.merge([_logoCtrl]),
                             builder: (context, child) {
-                              final floatOffset = Tween<double>(
-                                begin: 0.0,
-                                end: -10.0,
-                              )
-                                  .animate(CurvedAnimation(
-                                    parent: _floatCtrl,
-                                    curve: Curves.easeInOut,
-                                  ))
-                                  .value;
-
-                              final yOffset =
-                                  _logoAnimDone ? floatOffset : _logoY.value;
+                              final yOffset = _logoY.value;
 
                               return Opacity(
-                                opacity:
-                                    _logoAnimDone ? 1.0 : _logoOpacity.value,
+                                opacity: _logoAnimDone
+                                    ? 1.0
+                                    : _logoOpacity.value,
                                 child: Transform.translate(
                                   offset: Offset(0, yOffset),
                                   child: Transform.rotate(
@@ -499,31 +490,36 @@ class _MoneyScreenState extends State<MoneyScreen>
   }) {
     return Transform.translate(
       offset: Offset(0, offsetY),
-      child: Opacity(
-        opacity: opacity.clamp(0.0, 1.0),
-        child: child,
-      ),
+      child: Opacity(opacity: opacity.clamp(0.0, 1.0), child: child),
     );
   }
 
   static Path _confettiShape(Size size) {
-    return Path()
-      ..addRRect(RRect.fromRectAndRadius(
+    return Path()..addRRect(
+      RRect.fromRectAndRadius(
         Rect.fromLTWH(0, 0, size.width * 0.55, size.height * 0.28),
         const Radius.circular(2),
-      ));
+      ),
+    );
   }
 }
 
 class _DotGridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = const Color(0xFFAA8C00).withValues(alpha: 0.28)
-      ..style = PaintingStyle.fill;
     const step = 14.0;
+    const baseColor = Color(0xFFAA8C00);
+
     for (double x = 0; x < size.width; x += step) {
       for (double y = 0; y < size.height; y += step) {
+        final t = y / size.height;
+        final opacity = 0.28 * (1.0 - t);
+        if (opacity <= 0) continue;
+
+        final paint = Paint()
+          ..color = baseColor.withValues(alpha: opacity)
+          ..style = PaintingStyle.fill;
+
         canvas.drawCircle(Offset(x, y), 1.7, paint);
       }
     }
